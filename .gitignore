@@ -1,0 +1,11 @@
+.idea
+.claude
+__pycache__/
+*.py[cod]
+outputs/
+config/settings.yaml
+config/settings.json
+tasks/*
+!tasks/
+!tasks/task_sample.json
+runs/

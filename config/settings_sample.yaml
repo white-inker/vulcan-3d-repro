@@ -1,0 +1,43 @@
+runtime:
+  mcp_host: "127.0.0.1"
+  mcp_port: 9876
+  python_path: null
+  blender_path: null
+  # Optional default task/output for no-argument runs. Command line values still override these.
+  task_path: "tasks/task_sample.json"
+  output_root: "runs/m2"
+  startup_timeout_sec: 30
+  screenshot_max_size:  648
+  render_max_size: 648
+  # default = full scene render with materials; fast = Workbench preview without material/texture shading. high = cycle render
+  render_quality: "default"
+  # 写入 logs/llm_calls.jsonl 和 logs/executor_dialogue.jsonl，用于复盘模型-工具交互。
+  enable_run_logs: true
+
+model:
+  base_url: "https://api.openai.com/v1"
+  api_key: "YOUR_API_KEY"
+  # recommend the stronger model for planner_model
+  planner_model: "gpt-5.4"
+  executor_model: "gpt-5.4-mini"
+  evaluator_model: "gpt-5.4-mini"
+  timeout_sec: 120
+  temperature: 0.2
+  max_tokens: 1200
+  # For Qwen3 compatible APIs, set true to pass extra_body.enable_thinking.
+  enable_thinking: false
+  thinking_budget: null
+
+search:
+  max_steps: 6
+  evaluators_per_step: 3
+  attempts_per_step: 4
+  evaluator_accept_threshold: 0.0
+  # 默认关闭工程兜底，确保实验主流程依赖 Executor 输出的合法 constraints。
+  enable_executor_fallback: false
+
+solver:
+  sigma_pix: 0.2
+  tau: 0.1
+  samples: 16
+  collision_margin: 0.0

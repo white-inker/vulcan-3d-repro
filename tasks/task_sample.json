@@ -1,0 +1,8 @@
+{
+  "task_id": "task1",
+  "mode": "general",
+  "blender_file": "tasks/resources/test1.blend",
+  "instruction": "Move the Pillow onto the Table-top.",
+  "per_step_instructions": [],
+  "max_steps": 4
+}
